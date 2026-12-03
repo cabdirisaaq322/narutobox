@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search · NarutoBox</title>
+  <meta name="description" content="Search thousands of anime titles by name, genre, year, season, format and status.">
+  <meta name="theme-color" content="#0e0e0e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e0e'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='25' font-weight='900' fill='%23ff4500' text-anchor='middle'%3ENB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://graphql.anilist.co">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body data-mode="search">
+  <div id="site-nav"></div>
+
+  <main class="page">
+    <div class="page-head">
+      <h1 id="page-title">Search</h1>
+      <span class="sub" id="page-sub">Find your next watch</span>
+    </div>
+
+    <form class="filterbar" id="filters">
+      <label class="field" id="search-field">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input id="f-q" type="search" placeholder="Search anime…" autocomplete="off" aria-label="Search anime">
+      </label>
+
+      <label class="field">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+        <select id="f-genre" aria-label="Genre"><option value="">Genre</option></select>
+      </label>
+
+      <label class="field">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+        <select id="f-year" aria-label="Year"><option value="">Year</option></select>
+      </label>
+
+      <label class="field">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5"/></svg>
+        <select id="f-season" aria-label="Season"><option value="">Season</option></select>
+      </label>
+
+      <label class="field">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 5v14M17 5v14"/></svg>
+        <select id="f-format" aria-label="Format"><option value="">Format</option></select>
+      </label>
+
+      <label class="field">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <select id="f-status" aria-label="Status"><option value="">Status</option></select>
+      </label>
+
+      <label class="field">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h12M3 18h6"/></svg>
+        <select id="f-sort" aria-label="Sort"><option value="">Sort</option></select>
+      </label>
+
+      <span class="spacer"></span>
+      <span class="result-count" id="result-count"></span>
+      <button class="btn" type="button" id="clear-btn">Reset</button>
+    </form>
+
+    <div class="grid" id="results"></div>
+    <div class="tabs-row" style="justify-content:center">
+      <div class="pager" id="pager"></div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="/assets/js/listing.js"></script>
+</body>
+</html>
