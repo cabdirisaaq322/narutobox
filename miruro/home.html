@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NarutoBox · Watch Anime Online Free · Stream Sub &amp; Dub in HD</title>
+  <meta name="description" content="Watch anime online free in HD. Stream subbed and dubbed anime episodes. A UI recreation powered by the public AniList API.">
+  <meta name="theme-color" content="#0e0e0e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e0e'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='25' font-weight='900' fill='%23ff4500' text-anchor='middle'%3ENB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://graphql.anilist.co">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+  <div id="site-nav"></div>
+
+  <main class="page">
+    <h1 class="vh">NarutoBox - Watch Anime Online Free</h1>
+
+    <!-- hero carousel -->
+    <section class="hero" id="hero" aria-label="Featured anime">
+      <div class="hero-slides" id="hero-slides"></div>
+      <div class="hero-topbar">
+        <span class="hero-badge"><span class="dot"></span>Airing now</span>
+        <div class="hero-nav">
+          <button class="round" data-hero="prev" aria-label="Previous featured">&#8249;</button>
+          <span class="counter hero-counter">1 / 9</span>
+          <button class="round" data-hero="next" aria-label="Next featured">&#8250;</button>
+        </div>
+      </div>
+      <div class="hero-body">
+        <div class="hero-meta"></div>
+        <h2 class="hero-title"></h2>
+        <p class="hero-desc"></p>
+      </div>
+      <div class="hero-actions"></div>
+      <div class="hero-dots" id="hero-dots"></div>
+    </section>
+
+    <!-- genre chips -->
+    <div class="genre-strip" id="genre-strip"></div>
+
+    <div class="layout">
+      <div class="col-main">
+        <section class="notice">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23ff4500'/%3E%3Ccircle cx='40' cy='34' r='14' fill='%23fff'/%3E%3Crect x='18' y='52' width='44' height='10' rx='5' fill='%23fff'/%3E%3C/svg%3E" alt="">
+          <div class="notice-text">
+            <h3>Love the Site?</h3>
+            <p>Add it to your bookmarks!</p>
+          </div>
+          <button class="notice-action" aria-label="Share" id="share-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+          </button>
+        </section>
+
+        <div class="tabs-row">
+          <div class="tabs" role="tablist">
+            <button class="tab" role="tab" data-tab="AIRING" aria-selected="true">Airing</button>
+            <button class="tab" role="tab" data-tab="POPULAR" aria-selected="false">Popular</button>
+            <button class="tab" role="tab" data-tab="TOP RATED" aria-selected="false">Top rated</button>
+          </div>
+          <div class="pager" id="pager"></div>
+        </div>
+
+        <div class="grid" id="grid"></div>
+
+        <div class="split">
+          <section class="card-row">
+            <div class="card-row-head">
+              <h3><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg> Just finished</h3>
+              <div class="row-arrows">
+                <button data-dir="-1" aria-label="Scroll left"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6"/></svg></button>
+                <button data-dir="1" aria-label="Scroll right"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+              </div>
+            </div>
+            <div class="hscroll no-scrollbar" id="row-finished"></div>
+          </section>
+
+          <section class="card-row">
+            <div class="card-row-head">
+              <h3><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg> Top movies</h3>
+              <div class="row-arrows">
+                <button data-dir="-1" aria-label="Scroll left"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6"/></svg></button>
+                <button data-dir="1" aria-label="Scroll right"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+              </div>
+            </div>
+            <div class="hscroll no-scrollbar" id="row-movies"></div>
+          </section>
+        </div>
+      </div>
+
+      <aside class="col-side">
+        <section class="panel" id="top-airing"></section>
+        <section class="panel" id="upcoming"></section>
+        <section class="panel" id="schedule"></section>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="/assets/js/home.js"></script>
+</body>
+</html>

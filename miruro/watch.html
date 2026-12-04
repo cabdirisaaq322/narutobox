@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watch · NarutoBox</title>
+  <meta name="theme-color" content="#0e0e0e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e0e'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='25' font-weight='900' fill='%23ff4500' text-anchor='middle'%3ENB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://graphql.anilist.co">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body data-page="watch">
+  <div id="site-nav"></div>
+
+  <main class="page">
+    <div class="watch-layout">
+      <div class="col-main">
+        <div class="player-shell" id="player">
+          <video id="video" playsinline preload="none" style="display:none"></video>
+
+          <div class="player-poster" id="poster">
+            <div class="stack">
+              <button class="big-play" id="big-play" aria-label="Play">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
+              </button>
+              <h3 id="poster-title">Loading…</h3>
+              <p id="poster-note">Finding a source…</p>
+              <p style="font-size:11px;color:#8a8a8a" id="poster-hint"></p>
+            </div>
+          </div>
+
+          <div class="player-bar">
+            <button id="pp" aria-label="Play/pause"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <button id="mute" aria-label="Mute"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4zM16 9a4 4 0 0 1 0 6"/></svg></button>
+            <div class="track" id="track"><div class="rail"><div class="fill" id="fill"></div></div></div>
+            <span class="time" id="time">0:00 / 0:00</span>
+            <button id="fs" aria-label="Fullscreen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+          <h1 class="watch-title" id="watch-title">Loading…</h1>
+          <div class="watch-sub" id="watch-sub"></div>
+          <div class="player-src" id="player-src"></div>
+          <div class="watch-toolbar" id="watch-toolbar"></div>
+          <div class="watch-toolbar" id="watch-links" style="gap:6px"></div>
+        </div>
+
+        <section class="panel" style="padding:16px">
+          <h2 class="section-title">Synopsis</h2>
+          <p class="info-desc expanded" id="watch-desc" style="font-size:12.8px"></p>
+        </section>
+      </div>
+
+      <aside class="col-side">
+        <section class="panel" style="padding:12px;display:flex;flex-direction:column;max-height:calc(100vh - 90px);position:sticky;top:calc(var(--nav-height) + 12px)">
+          <div class="panel-head" style="margin-bottom:8px">
+            <h2 class="panel-title" id="eps-title">Episodes</h2>
+            <span class="more" id="eps-count"></span>
+          </div>
+          <div class="ep-list" id="ep-list"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="/assets/js/watch.js"></script>
+</body>
+</html>

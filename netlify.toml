@@ -1,0 +1,5 @@
+# NarutoBox is a plain static site (vanilla HTML/CSS/ES modules) with no
+# dependencies and no build step. The site lives in the miruro/ folder.
+[build]
+  publish = "miruro"
+  command = ""

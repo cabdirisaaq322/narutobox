@@ -1,0 +1,211 @@
+{
+  "vars": {
+    "--font-body": "\"Geist\", ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji",
+    "--font-mono": "\"Geist Mono\", monospace",
+    "--layer-below": "-1",
+    "--layer-base": "0",
+    "--layer-above": "1",
+    "--layer-sticky": "10",
+    "--layer-loading": "200",
+    "--layer-dropdown": "300",
+    "--layer-tooltip": "400",
+    "--layer-navbar": "600",
+    "--layer-modal-backdrop": "800",
+    "--layer-sidebar": "900",
+    "--layer-modal": "1000",
+    "--layer-popup": "1100",
+    "--layer-max": "9999",
+    "--radius": ".5rem",
+    "--logo": "url(/assets/logo-christmas-monochrome-D4L3gLt0.png)",
+    "--wordmark": "url(/assets/transparent-black-DODqjtyu.png)",
+    "--status-ongoing": "#4d8a00",
+    "--surface-page": "#1e1e2e",
+    "--surface-page-overlay": "#1e1e2ee6",
+    "--surface-secondary": "#313244",
+    "--surface-tertiary": "#11111b",
+    "--surface-panel": "#282838",
+    "--surface-panel-alt": "#181825",
+    "--surface-panel-overlay": "#1818254d",
+    "--text-primary": "#cdd6f4",
+    "--text-muted": "#bac2de",
+    "--text-muted-strong": "#c4cce9",
+    "--border-color": "#cdd6f41a",
+    "--surface-card": "#313244",
+    "--surface-card-title": "#181825",
+    "--shadow-color": "#11111b99",
+    "--shadow-color-soft": "#11111b99",
+    "--skeleton-base": "#cdd6f41a",
+    "--skeleton-highlight": "#cdd6f44d",
+    "--control-bg": "#575268",
+    "--control-hover-bg": "#585b70",
+    "--control-text": "#cdd6f4",
+    "--control-shadow": "#0009",
+    "--profile-button-hover-color": "#a12525",
+    "--profile-button-hover-bg": "#ff00001a",
+    "--nav-button-border-color": "var(--accent)",
+    "--animation-duration": ".4s",
+    "--animation-easing": "ease-in-out",
+    "--action-background": "#fcfcfc",
+    "--action-foreground": "#000",
+    "--close-border": "#333",
+    "--close-hover-background": "#1f1f1f",
+    "--close-hover-border": "#404040",
+    "--offset": "calc((var(--toast-offset-y) + var(--toast-index) * 8px) * -1)",
+    "--img-transition": "transform .35s ease, filter .25s ease",
+    "--card-overlay-inline-inset": ".25rem",
+    "--card-overlay-top-inset": ".25rem",
+    "--card-overlay-bottom-inset": ".5rem",
+    "--animation-fill-mode": "backwards",
+    "--card-banner-transition": "filter .3s ease-in-out, opacity .3s ease-in-out",
+    "--animation-iteration-count": "infinite",
+    "--card-list-tag-hover-text": "color-mix(in srgb, var(--card-list-tag-hover-bg), black 40%)",
+    "--card-grid-col-default": "15rem",
+    "--card-grid-col-1350": "12rem",
+    "--card-grid-col-800": "12rem",
+    "--card-grid-col-450": "9rem",
+    "--swiper-theme-color": "#007aff",
+    "--swiper-preloader-color": "#000",
+    "--brand": "#ff4500"
+  },
+  "rules": [
+    {
+      "sel": ":root",
+      "css": "--font-body: \"Geist\", ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji; --font-mono: \"Geist Mono\", monospace;"
+    },
+    {
+      "sel": "html, body, #root",
+      "css": "height: 98%;"
+    },
+    {
+      "sel": "html",
+      "css": "font-family: var(--font-body); font-variation-settings: normal; font-feature-settings: normal; text-size-adjust: 100%; background-color: var(--surface-page);"
+    },
+    {
+      "sel": "body",
+      "css": "max-width: 109rem; font: inherit; color: var(--text-primary); background-color: var(--surface-page); margin: 0px auto; padding: 4.5rem 0.6rem 1em;"
+    },
+    {
+      "sel": ":root",
+      "css": "--layer-below: -1; --layer-base: 0; --layer-above: 1; --layer-sticky: 10; --layer-loading: 200; --layer-dropdown: 300; --layer-tooltip: 400; --layer-navbar: 600; --layer-modal-backdrop: 800; --layer-sidebar: 900; --layer-modal: 1000; --layer-popup: 1100; --layer-max: 9999; --radius: .5rem;"
+    },
+    {
+      "sel": ":root[data-branding=\"halloween\"]",
+      "css": "--logo: url(/assets/logo-halloween-v2-CNH6gOS9.png); --wordmark: url(/assets/text-white-halloween-monochrome-8oXhvMXA.png);"
+    },
+    {
+      "sel": ":root.light-mode[data-branding=\"halloween\"]",
+      "css": "--wordmark: url(/assets/text-black-halloween-monochrome-Cphgnrdy.png);"
+    },
+    {
+      "sel": ":root[data-branding=\"christmas\"]",
+      "css": "--logo: url(/assets/logo-christmas-monochrome-D4L3gLt0.png); --wordmark: url(/assets/text-white-christmas-monochrome-wgl8N3Yk.png);"
+    },
+    {
+      "sel": ":root.light-mode[data-branding=\"christmas\"]",
+      "css": "--wordmark: url(/assets/text-black-christmas-monochrome-CFdOii_w.png);"
+    },
+    {
+      "sel": ":root.light-mode",
+      "css": "color-scheme: light; --wordmark: url(/assets/transparent-black-DODqjtyu.png); --status-ongoing: #4d8a00; --surface-page: #f5f5f5; --surface-page-overlay: #f5f5f5cc; --surface-secondary: #e0e0e0; --surface-tertiary: #dcdcdc; --surface-panel: #e0e0e0; --surface-panel-alt: #eaeaea; --surface-panel-overlay: #eaeaea4d; --text-primary: #333; --text-muted: #888; --text-muted-strong: #5d5d5d; --border-color: #0808081a; --surface-card: #eee; --surface-card-title: #e8e8e8; --shadow-color: #0000004d; --shadow-color-soft: #00000026; --skeleton-base: #a5a5a51a; --skeleton-highlight: #a5a5a54d; --control-bg: #d4d4d4; --control-hover-bg: #cfcfcf; --control-text: #333; --control-shadow: #ffffff80;"
+    },
+    {
+      "sel": ":root.dark-mode",
+      "css": "color-scheme: dark; --surface-page: #080808; --surface-page-overlay: #080808e6; --surface-secondary: #141414; --surface-tertiary: #222; --surface-panel: #141414; --surface-panel-alt: #0e0e0e; --surface-panel-overlay: #0e0e0e4d; --text-primary: #e8e8e8; --text-muted: #696969; --text-muted-strong: #a8a8a8; --border-color: #f5f5f51a; --surface-card: #181818; --surface-card-title: #151515; --shadow-color: #0009; --shadow-color-soft: #0009; --skeleton-base: #5555551a; --skeleton-highlight: #5555554d; --control-bg: #222; --control-hover-bg: #292929; --control-text: #ebebeb; --control-shadow: #0009;"
+    },
+    {
+      "sel": ":root.anilist-mode",
+      "css": "color-scheme: dark; --surface-page: #0b1622; --surface-page-overlay: #0b1622e6; --surface-secondary: #151f2e; --surface-tertiary: #0f161f; --surface-panel: #151f2e; --surface-panel-alt: #0f1928; --surface-panel-overlay: #0f19284d; --text-primary: #9fadbd; --text-muted: #728aa1; --text-muted-strong: #899caf; --border-color: #9fadbd1a; --surface-card: #0f161f; --surface-card-title: #060c13; --shadow-color: #00050f99; --shadow-color-soft: #00050f99; --skeleton-base: #9fadbd1a; --skeleton-highlight: #9fadbd4d; --control-bg: #060c13; --control-hover-bg: #151f2e; --control-text: #9fadbd; --control-shadow: #0009;"
+    },
+    {
+      "sel": ":root.catppuccin-mode",
+      "css": "color-scheme: dark; --surface-page: #1e1e2e; --surface-page-overlay: #1e1e2ee6; --surface-secondary: #313244; --surface-tertiary: #11111b; --surface-panel: #282838; --surface-panel-alt: #181825; --surface-panel-overlay: #1818254d; --text-primary: #cdd6f4; --text-muted: #bac2de; --text-muted-strong: #c4cce9; --border-color: #cdd6f41a; --surface-card: #313244; --surface-card-title: #181825; --shadow-color: #11111b99; --shadow-color-soft: #11111b99; --skeleton-base: #cdd6f41a; --skeleton-highlight: #cdd6f44d; --control-bg: #575268; --control-hover-bg: #585b70; --control-text: #cdd6f4; --control-shadow: #0009;"
+    },
+    {
+      "sel": "html:not(.light-mode) ._viewport_1vt3l_1",
+      "css": "--action-background: #fcfcfc; --action-foreground: #000; --close-border: #333; --close-hover-background: #1f1f1f; --close-hover-border: #404040;"
+    },
+    {
+      "sel": "html:not(.light-mode) ._description_1vt3l_104",
+      "css": "color: rgb(232, 232, 232);"
+    },
+    {
+      "sel": ":root",
+      "css": "--swiper-theme-color: #007aff;"
+    }
+  ],
+  "sheets": [
+    {
+      "href": null,
+      "count": 2
+    },
+    {
+      "href": "data:text/css;base64,QGtleWZyYW1lcyBmYWRlSW4gewogIGZyb20gewogICAgb3BhY2l0eTogMDsKICB9CiAgdG8gewogICAgb3BhY2l0eTogMTsKICB9Cn0KCkBrZXlmcmFtZXMgcG9wSW4gewogIDAlIHsKICAgIG9wYWNpdHk6IDA7CiAgICB0cmFuc2Zvcm06IHNjYWxlKDAuOTgpOwogIH0KICAxMDAlIHsKICAgIG9wYWNpdHk6IDE7CiAgICB0cmFuc2Zvcm06IHNjYWxlKDEpOwogIH0KfQoKQGtleWZyYW1lcyBwb3BJblNrIHsKICAwJSwKICAxMDAlIHsKICAgIG9wYWNpdHk6IDA7CiAgICB0cmFuc2Zvcm06IHNjYWxlKDAuOTUpOwogIH0KICA1MCUgewogICAgb3BhY2l0eTogMTsKICAgIHRyYW5zZm9ybTogc2NhbGUoMSk7CiAgfQogIDc1JSB7CiAgICBvcGFjaXR5OiAwLjU7CiAgICB0cmFuc2Zvcm06IHNjYWxlKDEpOwogIH0KfQoKQGtleWZyYW1lcyBzaHJpbmtJbiB7CiAgMCUgewogICAgb3BhY2l0eTogMDsKICAgIHRyYW5zZm9ybTogc2NhbGUoMS4wNSk7CiAgfQogIDEwMCUgewogICAgb3BhY2l0eTogMTsKICAgIHRyYW5zZm9ybTogc2NhbGUoMSk7CiAgfQp9CgpAa2V5ZnJhbWVzIHNsaWRlVXAgewogIDAlIHsKICAgIG9wYWNpdHk6IDA7CiAgICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoMTBweCk7CiAgfQogIDEwMCUgewogICAgb3BhY2l0eTogMTsKICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlWSgwKTsKICB9Cn0KCkBrZXlmcmFtZXMgc2xpZGVEb3duIHsKICAwJSB7CiAgICBvcGFjaXR5OiAwOwogICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKC0yMHB4KTsKICB9CiAgMTAwJSB7CiAgICBvcGFjaXR5OiAxOwogICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDApOwogIH0KfQoKQGtleWZyYW1lcyBzbGlkZUxlZnQgewogIDAlIHsKICAgIG9wYWNpdHk6IDA7CiAgICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVgoMTBweCk7CiAgfQogIDEwMCUgewogICAgb3BhY2l0eTogMTsKICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlWSgwKTsKICB9Cn0KCi5hbmltRmFkZUluLAouYW5pbVBvcEluLAouYW5pbVBvcEluU2ssCi5hbmltU2hyaW5rSW4sCi5hbmltU2xpZGVVcCwKLmFuaW1TbGlkZUxlZnQgewogIGFuaW1hdGlvbi1kdXJhdGlvbjogdmFyKC0tYW5pbWF0aW9uLWR1cmF0aW9uLCAwcyk7CiAgYW5pbWF0aW9uLXRpbWluZy1mdW5jdGlvbjogdmFyKC0tYW5pbWF0aW9uLWVhc2luZywgZWFzZSk7CiAgYW5pbWF0aW9uLWRlbGF5OiB2YXIoLS1hbmltYXRpb24tZGVsYXksIDBzKTsKICBhbmltYXRpb24taXRlcmF0aW9uLWNvdW50OiB2YXIoLS1hbmltYXRpb24taXRlcmF0aW9uLWNvdW50LCAxKTsKICBhbmltYXRpb24tZmlsbC1tb2RlOiB2YXIoLS1hbmltYXRpb24tZmlsbC1tb2RlLCBub25lKTsKfQoKLmFuaW1GYWRlSW4gewogIGFuaW1hdGlvbi1uYW1lOiBmYWRlSW47Cn0KCi5hbmltUG9wSW4gewogIGFuaW1hdGlvbi1uYW1lOiBwb3BJbjsKfQoKLmFuaW1Qb3BJblNrIHsKICBhbmltYXRpb24tbmFtZTogcG9wSW5TazsKfQoKLmFuaW1TaHJpbmtJbiB7CiAgYW5pbWF0aW9uLW5hbWU6IHNocmlua0luOwp9CgouYW5pbVNsaWRlVXAgewogIGFuaW1hdGlvbi1uYW1lOiBzbGlkZVVwOwp9CgouYW5pbVNsaWRlTGVmdCB7CiAgYW5pbWF0aW9uLW5hbWU6IHNsaWRlTGVmdDsKfQo=",
+      "count": 14
+    },
+    {
+      "href": "https://www.miruro.cx/assets/Overlay-BTLdHD01.css",
+      "count": 7
+    },
+    {
+      "href": "https://www.miruro.cx/assets/Image-DxaXEwGX.css",
+      "count": 2
+    },
+    {
+      "href": "https://www.miruro.cx/assets/index-w9pLiRXk.css",
+      "count": 248
+    },
+    {
+      "href": "https://www.miruro.cx/assets/ListButtons-C0Cdv769.css",
+      "count": 12
+    },
+    {
+      "href": "https://www.miruro.cx/assets/localHistoryUtils-D31h5gDz.css",
+      "count": 26
+    },
+    {
+      "href": "https://www.miruro.cx/assets/LinkPrimitives-Bsp-ePCZ.css",
+      "count": 21
+    },
+    {
+      "href": "https://www.miruro.cx/assets/schedule-CEExDIOz.css",
+      "count": 10
+    },
+    {
+      "href": "https://www.miruro.cx/assets/bi-BnJecCot.css",
+      "count": 6
+    },
+    {
+      "href": "https://www.miruro.cx/assets/CardBanner-B2lgxmnb.css",
+      "count": 4
+    },
+    {
+      "href": "https://www.miruro.cx/assets/SideList-CMmUHy03.css",
+      "count": 44
+    },
+    {
+      "href": "https://www.miruro.cx/assets/cardUtils-CAh6cp2Y.css",
+      "count": 32
+    },
+    {
+      "href": "https://www.miruro.cx/assets/CardAniChart-BLMt1ZIY.css",
+      "count": 22
+    },
+    {
+      "href": "https://www.miruro.cx/assets/CardItem-CRW20JpE.css",
+      "count": 12
+    },
+    {
+      "href": "https://www.miruro.cx/assets/CardGrid-62rktyfF.css",
+      "count": 33
+    },
+    {
+      "href": "https://www.miruro.cx/assets/Pagination-6ynIKtSF.css",
+      "count": 9
+    },
+    {
+      "href": "https://www.miruro.cx/assets/HomeRoute-D-W2DX5R.css",
+      "count": 185
+    }
+  ],
+  "varCount": 66
+}
