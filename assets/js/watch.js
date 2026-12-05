@@ -333,7 +333,7 @@ function paintPlayer() {
     document.getElementById('poster-title').textContent = shown;
     document.getElementById('poster-note').textContent = `No stream available for “${shown}”`;
     document.getElementById('poster-hint').textContent =
-      'Try switching to another server above, or check the official streaming links below.';
+      'This server has no stream for this episode — try switching to another server above.';
 
     const stack = poster.querySelector('.stack');
     if (!stack.querySelector('#retry-source')) {
