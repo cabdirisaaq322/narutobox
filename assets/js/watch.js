@@ -27,6 +27,37 @@ if (!PROVIDERS.some((p) => p.id === providerId)) {
 }
 let malId = null;
 let tmdbId = null;
+let dubbedEpisodes = 0;
+
+async function checkEnglishDub(anilistId) {
+  const cacheKey = `deidrasm-dub:v2:${anilistId}`;
+  const cacheTtl = 12 * 60 * 60 * 1000;
+  try {
+    const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+    if (cached && Date.now() - cached.checkedAt < cacheTtl) {
+      return Number.isFinite(cached.dubbedEpisodes) ? cached.dubbedEpisodes : 0;
+    }
+  } catch { /* ignore invalid cached data */ }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
+  try {
+    const res = await fetch(`https://api.anidub.moe/v1/anime/${anilistId}?language=en`, {
+      signal: controller.signal,
+    });
+    if (!res.ok) return false;
+    const dub = (await res.json())?.dub;
+    const count = Number.isFinite(dub?.dubbedEpisodes) ? Math.max(0, dub.dubbedEpisodes) : 0;
+    const hasDub = dub?.status === 'dubbed' || dub?.status === 'in_production';
+    const availableEpisodes = hasDub ? count : 0;
+    localStorage.setItem(cacheKey, JSON.stringify({ dubbedEpisodes: availableEpisodes, checkedAt: Date.now() }));
+    return availableEpisodes;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
 
 const fmt = (s) => {
   if (!Number.isFinite(s)) return '0:00';
@@ -180,7 +211,8 @@ function paintMeta() {
   if (linksHost) linksHost.innerHTML = '';
 
   const inList = watchlist().has(media.id);
-   if (audio === 'dub' && !embedFor(current, 'dub')) { audio = 'sub'; localStorage.setItem('deidrasm-audio', 'sub'); }
+  const hasDubForEpisode = current <= dubbedEpisodes;
+  if (audio === 'dub' && !hasDubForEpisode) { audio = 'sub'; localStorage.setItem('deidrasm-audio', 'sub'); }
    const usable = PROVIDERS.filter((p) => embedFor(current, audio, p));
   if (usable.length && !usable.some((p) => p.id === providerId)) providerId = usable[0].id;
 
@@ -205,7 +237,7 @@ function paintMeta() {
     </div>
     <div class="audio-toggle" role="group" aria-label="Audio track">
       <button data-audio="sub" aria-pressed="${audio === 'sub'}">SUB</button>
-      ${embedFor(current, 'dub') ? `<button data-audio="dub" aria-pressed="${audio === 'dub'}">DUB</button>` : ''}
+      ${hasDubForEpisode ? `<button data-audio="dub" aria-pressed="${audio === 'dub'}">DUB</button>` : ''}
     </div>
     <span style="flex:1"></span>
     <button class="btn" id="auto-next" aria-pressed="true">${icon('next', 18)} Autoplay on</button>`;
@@ -411,6 +443,8 @@ async function boot() {
     return;
   }
   if (!media) return;
+
+  dubbedEpisodes = await checkEnglishDub(media.id);
 
   document.title = `Watch ${title(media)} · NarutoBox`;
   const streamEps = (media.streamingEpisodes || []).filter((e) => e?.thumbnail);
