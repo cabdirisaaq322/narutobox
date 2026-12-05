@@ -1,7 +1,7 @@
 /* Watch page — player shell + episode list. */
 import { PROVIDERS, DEFAULT_PROVIDER, DEFAULT_AUDIO, STREAM_URL, resolveStream } from './config.js';
 import {
-  api, title, altTitle, plainText, availableEpisodeCount, formatLabel, statusLabel, mediaHref, scoreLabel, officialLinks,
+  api, title, altTitle, availableEpisodeCount, formatLabel, statusLabel, mediaHref, scoreLabel, officialLinks,
 } from './api.js';
 import { mountChrome, esc, icon, historyStore, toast, watchlist } from './ui.js';
 
@@ -216,9 +216,7 @@ function paintMeta() {
     media.episodes ? `${media.episodes} episodes` : '',
     media.averageScore ? `★ ${media.averageScore}` : '',
   ].filter(Boolean).map((x) => `<span class="chip" style="height:24px;padding:0 10px;font-size:11px;margin-right:6px">${esc(x)}</span>`).join('');
-  document.getElementById('watch-desc').textContent = plainText(media.description);
-
-   const linksHost = document.getElementById('watch-links');
+  const linksHost = document.getElementById('watch-links');
   if (linksHost) linksHost.innerHTML = '';
 
   const inList = watchlist().has(media.id);
