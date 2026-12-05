@@ -8,6 +8,29 @@ import { mountSchedulePanel } from './schedule-widget.js';
 
 mountChrome({ active: 'home.html' });
 
+document.getElementById('share-btn')?.addEventListener('click', async () => {
+  const url = location.href;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: document.title, url });
+    } catch (err) {
+      if (err.name !== 'AbortError') toast(`Unable to share: ${err.message}`);
+    }
+    return;
+  }
+
+  if (!navigator.clipboard?.writeText) {
+    toast('Sharing is not supported in this browser.');
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    toast('Link copied to clipboard');
+  } catch (err) {
+    toast(`Could not copy link: ${err.message}`);
+  }
+});
+
 const state = { tab: 'AIRING', page: 1, cache: new Map(), hero: 0, slides: [], timer: null };
 
 /* ------------------------------------------------------------------- hero */

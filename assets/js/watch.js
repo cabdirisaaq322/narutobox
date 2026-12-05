@@ -9,7 +9,11 @@ mountChrome({ active: 'watch.html' });
 
 const params = new URLSearchParams(location.search);
 const id = Number(params.get('id'));
-const episode = Math.max(1, Number(params.get('ep') || 1));
+const episodeFrom = (value) => {
+  const parsed = Number(value);
+  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : 1;
+};
+const episode = episodeFrom(params.get('ep'));
 
 const video = document.getElementById('video');
 const poster = document.getElementById('poster');
@@ -196,7 +200,12 @@ function renderEpisodes() {
   });
 
   const cur = list.querySelector('.current');
-  if (cur) cur.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+  if (cur) {
+    const listRect = list.getBoundingClientRect();
+    const curRect = cur.getBoundingClientRect();
+    if (curRect.top < listRect.top) list.scrollTop -= listRect.top - curRect.top;
+    else if (curRect.bottom > listRect.bottom) list.scrollTop += curRect.bottom - listRect.bottom;
+  }
 }
 
 function paintMeta() {
@@ -313,7 +322,7 @@ function go(ep) {
 
 window.addEventListener('popstate', () => {
   const p = new URLSearchParams(location.search);
-  const ep = Math.max(1, Number(p.get('ep') || 1));
+  const ep = episodeFrom(p.get('ep'));
   if (ep !== current) {
     current = ep;
     paintMeta();

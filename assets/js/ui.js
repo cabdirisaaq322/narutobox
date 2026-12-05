@@ -296,7 +296,10 @@ export function mountChrome({ active = '' } = {}) {
 
 export function watchlist() {
   const read = () => {
-    try { return JSON.parse(localStorage.getItem('deidrasm-list') || '{}'); } catch { return {}; }
+    try {
+      const data = JSON.parse(localStorage.getItem('deidrasm-list') || '{}');
+      return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+    } catch { return {}; }
   };
   return {
     all: read,
@@ -313,7 +316,10 @@ export function watchlist() {
 
 export function historyStore() {
   const read = () => {
-    try { return JSON.parse(localStorage.getItem('deidrasm-history') || '[]'); } catch { return []; }
+    try {
+      const data = JSON.parse(localStorage.getItem('deidrasm-history') || '[]');
+      return Array.isArray(data) ? data : [];
+    } catch { return []; }
   };
   return {
     all: read,
