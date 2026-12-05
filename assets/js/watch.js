@@ -201,6 +201,7 @@ function paintMeta() {
       <div class="audio-toggle" role="group" aria-label="Server">
         ${serverButtons}
       </div>
+      <span style="font-size:10.5px;color:var(--text-muted)">If one doesn't work, try another</span>
     </div>
     <div class="audio-toggle" role="group" aria-label="Audio track">
       <button data-audio="sub" aria-pressed="${audio === 'sub'}">SUB</button>
