@@ -96,11 +96,15 @@ export async function gql(query, variables = {}, { ttl = DEFAULT_TTL, key } = {}
   const hit = CACHE.get(cacheKey);
   if (hit && Date.now() - hit.at < ttl) return hit.data;
 
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
   const res = await fetch(ENDPOINT, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({ query, variables }),
+    signal: controller.signal,
   });
+  clearTimeout(timer);
 
   if (!res.ok) {
     throw new Error(`AniList responded ${res.status}${res.status === 429 ? ' (rate limited — wait a moment)' : ''}`);
