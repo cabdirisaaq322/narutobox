@@ -1,6 +1,6 @@
 /* Anime detail page. */
 import {
-  api, title, altTitle, plainText, formatLabel, statusLabel, seasonLabel, episodeCount,
+  api, title, altTitle, plainText, formatLabel, statusLabel, seasonLabel, episodeCount, availableEpisodeCount,
   durationLabel, scoreLabel, mediaHref, officialLinks, malMedia,
 } from './api.js';
 import { cardHTML, mountChrome, esc, icon, playIcon, watchlist, toast } from './ui.js';
@@ -102,7 +102,7 @@ async function boot() {
 
   /* -------------------------------------------------------- episodes */
   const streamEps = (m.streamingEpisodes || []).filter((e) => e?.thumbnail);
-  const epTotal = eps || streamEps.length || 1;
+  const epTotal = availableEpisodeCount(m, streamEps.length);
   const epTitle = (n) => {
     const se = streamEps.find((e) => Number(e.episode) === n);
     return (se?.title || `Episode ${n}`);
@@ -115,13 +115,13 @@ async function boot() {
   const episodeSection = `
     <section class="panel" style="padding:16px">
       <h2 class="section-title">Episodes <span style="font-weight:500;letter-spacing:0;text-transform:none;color:var(--text-muted);font-size:11.5px">${epTotal} available</span></h2>
-      <div class="episodes-grid">
+      ${epTotal ? `<div class="episodes-grid">
         ${Array.from({ length: Math.min(epTotal, 200) }, (_, i) => {
           const n = i + 1;
           const dub = epDub(n);
           return `<a class="ep-cell" href="/watch.html?id=${m.id}&ep=${n}" title="${esc(epTitle(n))}">${n}${dub ? `<span style="display:block;font-size:9px;color:#ff4500">${dub}</span>` : ''}</a>`;
         }).join('')}
-      </div>
+      </div>` : '<div class="empty">No released episodes yet.</div>'}
       <div style="display:flex;gap:10px;overflow-x:auto;margin-top:14px" class="no-scrollbar">
         ${(streamEps.length ? streamEps.slice(0, 12) : Array.from({ length: Math.min(epTotal, 12) }, (_, i) => ({
           thumbnail: m.bannerImage || m.coverImage?.large || m.coverImage?.extraLarge || '',

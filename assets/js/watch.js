@@ -1,7 +1,7 @@
 /* Watch page — player shell + episode list. */
 import { PROVIDERS, DEFAULT_PROVIDER, DEFAULT_AUDIO, STREAM_URL, resolveStream } from './config.js';
 import {
-  api, title, altTitle, plainText, episodeCount, formatLabel, statusLabel, mediaHref, scoreLabel, officialLinks,
+  api, title, altTitle, plainText, availableEpisodeCount, formatLabel, statusLabel, mediaHref, scoreLabel, officialLinks,
 } from './api.js';
 import { mountChrome, esc, icon, historyStore, toast, watchlist } from './ui.js';
 
@@ -183,8 +183,10 @@ function renderEpisodes() {
   const list = document.getElementById('ep-list');
   const total = episodes.length;
   document.getElementById('eps-count').textContent = `${total} episodes`;
-  list.innerHTML = `<div class="ep-grid">` + episodes.map((e) => `
-    <a class="ep-tile ${e.n === current ? 'current' : ''}" href="/watch.html?id=${id}&ep=${e.n}" data-ep="${e.n}">${e.n}</a>`).join('') + `</div>`;
+  list.innerHTML = total
+    ? `<div class="ep-grid">` + episodes.map((e) => `
+      <a class="ep-tile ${e.n === current ? 'current' : ''}" href="/watch.html?id=${id}&ep=${e.n}" data-ep="${e.n}">${e.n}</a>`).join('') + `</div>`
+    : '<div class="empty">No released episodes yet.</div>';
 
   list.querySelectorAll('.ep-tile').forEach((row) => {
     row.addEventListener('click', (e) => {
@@ -452,7 +454,7 @@ async function boot() {
 
   document.title = `Watch ${title(media)} · NarutoBox`;
   const streamEps = (media.streamingEpisodes || []).filter((e) => e?.thumbnail);
-  const total = Math.max(episodeCount(media) || 0, streamEps.length, current);
+  const total = availableEpisodeCount(media, streamEps.length);
   const defaultThumb = media.bannerImage || media.coverImage?.large || media.coverImage?.extraLarge || '';
   episodes = Array.from({ length: total }, (_, i) => ({
     n: i + 1,
@@ -460,7 +462,7 @@ async function boot() {
     label: streamEps[i]?.title || `Episode ${i + 1}`,
   }));
 
-  current = Math.min(current, Math.max(1, episodes.length));
+  current = episodes.length ? Math.min(current, episodes.length) : 1;
 
   /* resolve a MAL id when a provider needs one and AniList has none */
   malId = media.idMal || null;

@@ -205,6 +205,14 @@ export const seasonLabel = (season, year) => {
 
 export const episodeCount = (m) => m?.episodes ?? (m?.nextAiringEpisode ? Math.max(0, m.nextAiringEpisode.episode - 1) : null);
 
+export const availableEpisodeCount = (m, streamEpisodeCount = 0) => {
+  const nextEpisode = Number(m?.nextAiringEpisode?.episode);
+  if (Number.isFinite(nextEpisode) && nextEpisode > 0) return Math.max(0, nextEpisode - 1);
+  if (m?.status === 'NOT_YET_RELEASED') return 0;
+  if (m?.status === 'FINISHED') return m.episodes ?? streamEpisodeCount;
+  return streamEpisodeCount;
+};
+
 export const scoreLabel = (m) => (m?.averageScore ? String(m.averageScore) : '—');
 
 export const durationLabel = (m) => (m?.duration ? `${m.duration} mins` : '');
