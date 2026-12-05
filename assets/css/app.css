@@ -615,29 +615,72 @@ ul { list-style: none; margin: 0; padding: 0; }
 .col-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .col-side { display: flex; flex-direction: column; gap: 12px; position: sticky; top: calc(var(--nav-height) + 12px); }
 
-/* ---------- notice ---------- */
-.notice {
+/* ---------- share bar ---------- */
+.share-bar {
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 14px;
-  padding: 12px 14px;
-  background: var(--surface-panel);
+  padding: 16px;
+  background: linear-gradient(120deg, #181818, #111111 70%);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius);
+  border-radius: 8px;
 }
-.notice img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
-.notice .notice-text { flex: 1; min-width: 0; }
-.notice h3 { margin: 0; font-size: 15px; font-weight: 700; }
-.notice p { margin: 2px 0 0; font-size: 12.5px; color: var(--text-muted); }
-.notice .notice-action {
-  width: 30px; height: 30px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #ff45001f;
-  color: var(--brand);
+.share-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 13px;
+  text-align: center;
 }
-.notice .notice-action svg { width: 16px; height: 16px; }
+.share-prompt svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.share-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.share-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 112px;
+  height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  transition: opacity .16s ease, transform .16s ease;
+}
+.share-button:hover { opacity: .9; transform: translateY(-1px); }
+.share-button:active { transform: translateY(0); }
+.share-button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.share-button svg { width: 18px; height: 18px; flex: none; }
+.share-native { background: var(--brand); }
+.share-x { background: #000; }
+.share-whatsapp { background: #25d366; }
+.share-whatsapp svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.share-messenger { background: #0866ff; }
+.share-messenger .share-icon-cutout { fill: #0866ff; }
+.share-x svg, .share-reddit svg, .share-telegram svg, .share-messenger svg { fill: currentColor; }
+.share-compact { width: 44px; min-width: 44px; padding: 0; }
+.share-reddit { background: #ff4500; }
+.share-telegram { background: #229ed9; }
 
 /* ---------- tabs ---------- */
 .tabs-row {
@@ -1580,12 +1623,6 @@ body {
 }
 
 .layout { gap: 18px; }
-.notice {
-  border-radius: 16px;
-  border-color: var(--border-color);
-  background: linear-gradient(120deg, #181818, #111111 70%);
-}
-.notice .notice-action { background: #ff45001f; color: var(--brand); }
 .tabs { border-radius: 12px; }
 .tab[aria-selected="true"] { color: #c4ceff; }
 .card .poster {

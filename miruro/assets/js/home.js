@@ -8,27 +8,81 @@ import { mountSchedulePanel } from './schedule-widget.js';
 
 mountChrome({ active: 'home.html' });
 
-document.getElementById('share-btn')?.addEventListener('click', async () => {
-  const url = location.href;
-  if (navigator.share) {
+const shareBar = document.querySelector('.share-bar');
+
+async function copyPageUrl() {
+  const url = window.location.href;
+  let copied = false;
+  let error;
+
+  if (navigator.clipboard?.writeText && window.isSecureContext) {
     try {
-      await navigator.share({ title: document.title, url });
+      await navigator.clipboard.writeText(url);
+      copied = true;
     } catch (err) {
-      if (err.name !== 'AbortError') toast(`Unable to share: ${err.message}`);
+      error = err;
     }
+  }
+
+  if (!copied) {
+    const field = document.createElement('textarea');
+    field.value = url;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.appendChild(field);
+    field.select();
+    try {
+      copied = document.execCommand('copy');
+    } catch (err) {
+      error = err;
+    } finally {
+      field.remove();
+    }
+  }
+
+  if (copied) toast('Copied!');
+  else toast(`Could not copy link: ${error?.message || 'clipboard access is unavailable'}`);
+}
+
+function openSharePopup(network) {
+  const url = encodeURIComponent(window.location.href);
+  const titleText = encodeURIComponent(document.title);
+  const destinations = {
+    x: `https://twitter.com/intent/tweet?url=${url}&text=${titleText}`,
+    whatsapp: `https://api.whatsapp.com/send?text=${titleText}%20${url}`,
+    messenger: `https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${titleText}`,
+    reddit: `https://www.reddit.com/submit?url=${url}&title=${titleText}`,
+    telegram: `https://t.me/share/url?url=${url}&text=${titleText}`,
+  };
+  const destination = destinations[network];
+  if (!destination) return;
+
+  const width = 600;
+  const height = 500;
+  const left = Math.max(0, Math.round((window.screenX || 0) + ((window.outerWidth || width) - width) / 2));
+  const top = Math.max(0, Math.round((window.screenY || 0) + ((window.outerHeight || height) - height) / 2));
+  window.open(destination, '_blank', `popup=yes,width=${width},height=${height},left=${left},top=${top},noopener,noreferrer`);
+}
+
+shareBar?.addEventListener('click', async (event) => {
+  const button = event.target.closest('[data-share]');
+  if (!button || !shareBar.contains(button)) return;
+
+  if (button.dataset.share === 'native') {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: document.title, url: window.location.href });
+        return;
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+      }
+    }
+    await copyPageUrl();
     return;
   }
 
-  if (!navigator.clipboard?.writeText) {
-    toast('Sharing is not supported in this browser.');
-    return;
-  }
-  try {
-    await navigator.clipboard.writeText(url);
-    toast('Link copied to clipboard');
-  } catch (err) {
-    toast(`Could not copy link: ${err.message}`);
-  }
+  openSharePopup(button.dataset.share);
 });
 
 const state = { tab: 'AIRING', page: 1, cache: new Map(), hero: 0, slides: [], timer: null };
