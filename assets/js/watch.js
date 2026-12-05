@@ -211,7 +211,11 @@ function paintMeta() {
   if (linksHost) linksHost.innerHTML = '';
 
   const inList = watchlist().has(media.id);
-  const hasDubForEpisode = current <= dubbedEpisodes;
+  const nextAiringEpisode = Number(media.nextAiringEpisode?.episode);
+  const lastReleasedEpisode = Number.isFinite(nextAiringEpisode) && nextAiringEpisode > 0
+    ? nextAiringEpisode - 1
+    : (media.status === 'FINISHED' && Number.isFinite(media.episodes) ? media.episodes : Infinity);
+  const hasDubForEpisode = current <= dubbedEpisodes && current <= lastReleasedEpisode;
   if (audio === 'dub' && !hasDubForEpisode) { audio = 'sub'; localStorage.setItem('deidrasm-audio', 'sub'); }
    const usable = PROVIDERS.filter((p) => embedFor(current, audio, p));
   if (usable.length && !usable.some((p) => p.id === providerId)) providerId = usable[0].id;
