@@ -180,7 +180,8 @@ function paintMeta() {
   if (linksHost) linksHost.innerHTML = '';
 
   const inList = watchlist().has(media.id);
-  const usable = PROVIDERS.filter((p) => embedFor(current, audio, p));
+   if (audio === 'dub' && !embedFor(current, 'dub')) { audio = 'sub'; localStorage.setItem('deidrasm-audio', 'sub'); }
+   const usable = PROVIDERS.filter((p) => embedFor(current, audio, p));
   if (usable.length && !usable.some((p) => p.id === providerId)) providerId = usable[0].id;
 
   const serverButtons = (usable.length ? usable : PROVIDERS).map((p) =>
@@ -203,7 +204,7 @@ function paintMeta() {
     </div>
     <div class="audio-toggle" role="group" aria-label="Audio track">
       <button data-audio="sub" aria-pressed="${audio === 'sub'}">SUB</button>
-      <button data-audio="dub" aria-pressed="${audio === 'dub'}">DUB</button>
+      ${embedFor(current, 'dub') ? `<button data-audio="dub" aria-pressed="${audio === 'dub'}">DUB</button>` : ''}
     </div>
     <span style="flex:1"></span>
     <button class="btn" id="auto-next" aria-pressed="true">${icon('next', 18)} Autoplay on</button>`;
