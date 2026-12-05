@@ -189,7 +189,7 @@ async function boot() {
       <dl class="fact-grid" style="grid-template-columns:1fr 1fr">
         ${facts.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}
       </dl>
-    </section>`;
+    </section>
     <section class="panel" style="padding:16px">
       <h2 class="section-title">Genres</h2>
       <div style="display:flex;flex-wrap:wrap;gap:6px">
