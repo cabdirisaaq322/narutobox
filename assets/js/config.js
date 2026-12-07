@@ -23,6 +23,41 @@ export const PROVIDERS = [
     url: 'https://1337embed.wtf/embed/anime/{anilistid}/{ep}?audio={type}',
     needs: 'anilistid',
   },
+  {
+    id: 'animeembed2',
+    name: 'Server 3',
+    /* AnimeEmbed player (track=sub|dub) */
+    url: 'https://animeembed.com/embed/ani/{anilistid}/{ep}?track={type}&autoplay=1',
+    needs: 'anilistid',
+  },
+  {
+    id: 'anixo',
+    name: 'Server 4',
+    /* AniXo embed (sub|dub path) */
+    url: 'https://anixo.buzz/embed/ani/{anilistid}/{ep}/{type}',
+    needs: 'anilistid',
+  },
+  {
+    id: 'vidrift',
+    name: 'Server 5',
+    /* VidRift anilist embed */
+    url: 'https://embed.vidrift.net/embed/anilist/{anilistid}/{ep}',
+    needs: 'anilistid',
+  },
+  {
+    id: 'zoko',
+    name: 'Server 6',
+    /* ZokoAnime stream (sub|dub|hsub) */
+    url: 'https://zokoanime.video/stream/anilist/{anilistid}/{ep}/{type}',
+    needs: 'anilistid',
+  },
+  {
+    id: 'supaplay',
+    name: 'Server 7',
+    /* SupaPlay AniList stream */
+    url: 'https://supaplay.fun/stream/ani/{anilistid}/{ep}/{type}',
+    needs: 'anilistid',
+  },
 ];
 
 /* Which provider loads first. */
