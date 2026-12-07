@@ -27,7 +27,7 @@ export const PROVIDERS = [
     id: 'anisrc',
     name: 'Server 3',
     /* AniSrc embed player using MyAnimeList ID (sub + dub) */
-    url: 'https://anisrc.ru/embed/anime/{malid}/{ep}{dubsuffix}?autoplay=1',
+    url: 'https://anisrc.ru/embed/anime/mal{malid}/{ep}{dubsuffix}?autoplay=1',
     needs: 'malid',
   },
 ];
