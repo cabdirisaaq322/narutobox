@@ -23,6 +23,13 @@ export const PROVIDERS = [
     url: 'https://1337embed.wtf/embed/anime/{anilistid}/{ep}?audio={type}',
     needs: 'anilistid',
   },
+  {
+    id: 'anisrc',
+    name: 'Server 3',
+    /* AniSrc embed player using MyAnimeList ID */
+    url: 'https://anisrc.ru/embed/anime/{malid}/{ep}?autoplay=1',
+    needs: 'malid',
+  },
 ];
 
 /* Which provider loads first. */
