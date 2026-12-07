@@ -97,7 +97,8 @@ function embedFor(ep, type, provider = activeProvider()) {
     .replaceAll('{number}', String(ep))
     .replaceAll('{ep}', String(ep))
     .replaceAll('{type}', type)
-    .replaceAll('{isDub}', type === 'dub' ? 'true' : 'false');
+    .replaceAll('{isDub}', type === 'dub' ? 'true' : 'false')
+    .replaceAll('{dubsuffix}', type === 'dub' ? '-dub' : '');
 }
 
 /* VidNest takes TMDB ids and exposes a title search. We try several title
